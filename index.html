@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系統入口</title>
+<meta name="description" content="所有跟 Claude 一起打造的系統，一個入口通通到位">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BE%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --bg-soft: #ffffff;
+    --text: #2b2620;
+    --text-muted: #7a7266;
+    --accent: #3f6b3f;
+    --accent-soft: #e7efe3;
+    --border: #e5ddcc;
+    --shadow: rgba(43, 38, 32, 0.08);
+    --badge-live-bg: #e3f2e1;
+    --badge-live-text: #2e6b32;
+    --badge-soon-bg: #efe9dc;
+    --badge-soon-text: #8a7f6a;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1a17;
+      --bg-soft: #24221d;
+      --text: #ece7dc;
+      --text-muted: #a49b8a;
+      --accent: #8fbf82;
+      --accent-soft: #2c3527;
+      --border: #3a362c;
+      --shadow: rgba(0, 0, 0, 0.35);
+      --badge-live-bg: #26362a;
+      --badge-live-text: #8fd987;
+      --badge-soon-bg: #332f26;
+      --badge-soon-text: #b8ac95;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1b1a17;
+    --bg-soft: #24221d;
+    --text: #ece7dc;
+    --text-muted: #a49b8a;
+    --accent: #8fbf82;
+    --accent-soft: #2c3527;
+    --border: #3a362c;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --badge-live-bg: #26362a;
+    --badge-live-text: #8fd987;
+    --badge-soon-bg: #332f26;
+    --badge-soon-text: #b8ac95;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f7f4ee;
+    --bg-soft: #ffffff;
+    --text: #2b2620;
+    --text-muted: #7a7266;
+    --accent: #3f6b3f;
+    --accent-soft: #e7efe3;
+    --border: #e5ddcc;
+    --shadow: rgba(43, 38, 32, 0.08);
+    --badge-live-bg: #e3f2e1;
+    --badge-live-text: #2e6b32;
+    --badge-soon-bg: #efe9dc;
+    --badge-soon-text: #8a7f6a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", Roboto, sans-serif;
+    min-height: 100vh;
+    padding: clamp(1.5rem, 5vw, 4rem);
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    margin-bottom: 2.5rem;
+  }
+
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    margin: 0 0 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  header p {
+    color: var(--text-muted);
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.3rem;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 1px 3px var(--shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+
+  a.card:hover,
+  a.card:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px var(--shadow);
+  }
+
+  .card.disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .icon {
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+
+  .badge.live {
+    background: var(--badge-live-bg);
+    color: var(--badge-live-text);
+  }
+
+  .badge.soon {
+    background: var(--badge-soon-bg);
+    color: var(--badge-soon-text);
+  }
+
+  .card h2 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🌾 我的系統入口</h1>
+      <p>所有跟 Claude 一起打造的系統，一個入口通通到位</p>
+    </header>
+    <div class="grid" id="grid"></div>
+    <footer id="footer"></footer>
+  </div>
+
+<script>
+  // 新增系統：在下面陣列加一個物件即可，不需要改版面。
+  // url 留空字串 "" 代表尚未上線，卡片會顯示成不可點擊的狀態。
+  const systems = [
+    {
+      icon: "☯️",
+      name: "易經占卦分析 / IChingOnline",
+      desc: "AI 易經占卦與解卦分析網站",
+      url: ""
+    },
+    {
+      icon: "📒",
+      name: "大地農夫記帳本",
+      desc: "農場記帳與收支管理",
+      url: ""
+    },
+    {
+      icon: "🌱",
+      name: "大地農夫田間紀錄系統",
+      desc: "田間巡查與作物生長紀錄",
+      url: ""
+    },
+    {
+      icon: "✍️",
+      name: "大地農夫內容生成系統",
+      desc: "農場行銷內容自動生成",
+      url: ""
+    },
+    {
+      icon: "☀️",
+      name: "太陽能儲能通知系統",
+      desc: "太陽能儲能狀態監控與通知",
+      url: ""
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+
+  systems.forEach(sys => {
+    const isLive = Boolean(sys.url);
+    const el = document.createElement(isLive ? "a" : "div");
+    el.className = "card" + (isLive ? "" : " disabled");
+    if (isLive) {
+      el.href = sys.url;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    }
+    el.innerHTML = `
+      <div class="card-top">
+        <span class="icon">${sys.icon}</span>
+        <span class="badge ${isLive ? "live" : "soon"}">${isLive ? "🟢 上線中" : "🕓 尚未上線"}</span>
+      </div>
+      <h2>${sys.name}</h2>
+      <p>${sys.desc}</p>
+    `;
+    grid.appendChild(el);
+  });
+
+  document.getElementById("footer").textContent =
+    `由 Claude Code 協助建置・最後更新 2026-07-07`;
+</script>
+</body>
+</html>
